@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Onde — Tableau de bord audio</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="logging.js" defer></script>
+  <script src="bridge.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="dashboard">
+    <aside class="sidebar" aria-label="Navigation principale">
+      <div class="brand" aria-label="Onde"><span></span><span></span><span></span><span></span></div>
+      <nav>
+        <button class="nav-button active" data-view="player" aria-label="Lecture en cours" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m10 8 6 4-6 4z"/></svg><span>Lecture</span></button>
+        <button class="nav-button" data-view="radio" aria-label="Radios" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="3"/><path d="m6 8 11-5M7 12h5M7 16h3"/><circle cx="17" cy="14" r="2"/></svg><span>Radio</span></button>
+        <button class="nav-button" data-view="podcast" aria-label="Podcasts" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="2"/><path d="M8 14a6 6 0 1 1 8 0M5 17a10 10 0 1 1 14 0M10 17a2 2 0 0 1 4 0l-1 4h-2z"/></svg><span>Podcast</span></button>
+      </nav>
+      <div class="sidebar-bottom"><span class="connection-dot"></span><span id="connection-label">Démo</span></div>
+    </aside>
+
+    <main>
+      <section id="player-view" class="view active" aria-label="Lecture en cours">
+        <div class="player-layout">
+          <div class="now-playing">
+            <div class="section-heading"><span>LECTURE EN COURS</span><span class="equalizer"><i></i><i></i><i></i><i></i></span></div>
+            <div class="track-main">
+              <div id="cover" class="cover"><div class="cover-orbit orbit-one"></div><div class="cover-orbit orbit-two"></div><div class="cover-disc"><span>ONDE</span></div><span class="cover-caption">GOOD MUSIC<br>FOR GOOD DAYS</span><img id="cover-image" alt="" hidden></div>
+              <div class="track-info"><p id="track-kind" class="track-kind">EN LECTURE</p><h2 id="track-title">—</h2><p id="track-artist" class="artist">—</p><p id="track-album" class="album">—</p></div>
+            </div>
+            <div class="progress-wrap"><input id="seek" type="range" min="0" max="100" value="0" aria-label="Position de lecture"><div class="time-labels"><span id="elapsed">0:00</span><span id="duration">0:00</span></div></div>
+            <div class="controls"><button id="shuffle" class="icon-button" aria-label="Lecture aléatoire" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 7h3c5 0 5 10 10 10h3m-3-3 3 3-3 3M4 17h3c2 0 3-2 4-4m3-4c1-1 2-2 3-2h3m-3-3 3 3-3 3"/></svg></button><button id="previous" class="icon-button" aria-label="Piste précédente"><svg viewBox="0 0 24 24"><path d="M6 5v14M19 5 8 12l11 7z"/></svg></button><button id="play" class="play-button" aria-label="Mettre en pause"><svg viewBox="0 0 24 24"><path id="play-icon" d="M9 5v14M15 5v14"/></svg></button><button id="next" class="icon-button" aria-label="Piste suivante"><svg viewBox="0 0 24 24"><path d="M18 5v14M5 5l11 7-11 7z"/></svg></button><button id="repeat" class="icon-button" aria-label="Répéter" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M17 3l3 3-3 3M4 11V9a3 3 0 0 1 3-3h13M7 21l-3-3 3-3m13-2v2a3 3 0 0 1-3 3H4"/></svg></button></div>
+          </div>
+          <div class="queue-panel"><div class="queue-heading"><div><p class="eyebrow">LA SUITE</p><h2>File d’attente <span id="queue-count">00</span></h2></div><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div><div id="queue" class="queue-list"></div><div class="queue-footer"><span class="queue-footer-icon">✦</span><span>La musique continue</span></div></div>
+        </div>
+      </section>
+
+      <section id="radio-view" class="view" aria-label="Radios" hidden>
+        <div class="radio-heading"><h2>Vos stations</h2></div>
+        <div id="radio-grid" class="radio-grid"></div>
+      </section>
+      <section id="podcast-view" class="view" aria-label="Podcasts" hidden>
+        <div id="podcast-library"><h2>Vos podcasts</h2><div id="podcast-grid"></div></div>
+        <div id="podcast-detail" hidden>
+          <div class="podcast-header"><button id="podcast-back" class="podcast-back" aria-label="Retour aux podcasts">←</button><img id="podcast-cover" alt="" hidden><div class="podcast-info"><h2 id="podcast-title"></h2><p id="podcast-description"></p></div><button id="podcast-play-all" class="podcast-action">▶ Tout écouter</button></div>
+          <div id="podcast-episodes"></div>
+        </div>
+        <div id="episode-menu" class="episode-menu" hidden><div class="episode-menu-card" role="dialog" aria-modal="true" aria-label="Actions de l’épisode"><p id="episode-menu-title"></p><button id="episode-next">Ajouter juste après</button><button id="episode-append">Ajouter à la fin de la liste</button><button id="episode-cancel">Annuler</button></div></div>
+      </section>
+      <footer class="bottom-bar"><div class="bottom-track"><span class="sound-bars">▮▮▮</span><span id="footer-track">—</span></div><div class="volume"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4H4zm12-1a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12"/></svg><input id="volume" type="range" min="0" max="100" aria-label="Volume"><span id="volume-value">—</span></div></footer>
+    </main>
+  </div>
+</body>
+</html>

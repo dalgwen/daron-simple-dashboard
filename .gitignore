@@ -1,0 +1,10 @@
+/target
+/gen
+/backend-test/target
+/config.json
+/jeton.txt
+/.idea/.gitignore
+/.idea/daron-simple-dashboard.iml
+/.idea/modules.xml
+/.idea/vcs.xml
+/target-raspberry-pi/
